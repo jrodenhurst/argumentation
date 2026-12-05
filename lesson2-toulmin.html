@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Toulmin method · Argumentation</title>
+<style>
+:root{
+  --ink:#1d2330; --muted:#5a6272; --paper:#fbfaf7; --card:#ffffff; --line:#e3e1da;
+  --accent:#0b5f73; --accent-soft:#e4f1f3; --ok:#1d7a3a; --ok-soft:#e5f4e9; --no:#b3261e; --no-soft:#fbe9e7;
+  --claim:#7b2fa8; --grounds:#1f8a3a; --warrant:#c0392b; --backing:#b98a00; --qualifier:#1b7fb5; --rebuttal:#8a4b22;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;font-size:1.0625rem}
+a{color:var(--accent)}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:#fff;padding:.5rem 1rem;z-index:10}
+header.top{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff}
+header.top .bar{max-width:62rem;margin:0 auto;display:flex;align-items:center;gap:1rem;padding:.6rem 1.25rem}
+header.top .bar a.home{color:#fff;text-decoration:none;font-weight:600;white-space:nowrap}
+nav.toc{overflow-x:auto;flex:1}
+nav.toc ol{list-style:none;margin:0;padding:0;display:flex;gap:.25rem}
+nav.toc a{display:block;color:#d6dbe4;text-decoration:none;font-size:.875rem;padding:.3rem .6rem;border-radius:999px;white-space:nowrap}
+nav.toc a:hover,nav.toc a.active{background:#ffffff22;color:#fff}
+.progress{height:3px;background:#ffffff22}.progress span{display:block;height:100%;width:0;background:#7fd1dc;transition:width .2s}
+main{max-width:46rem;margin:0 auto;padding:2rem 1.25rem 5rem}
+.hero{padding:1.5rem 0 1rem;border-bottom:1px solid var(--line);margin-bottom:2rem}
+.eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:.8rem;color:var(--muted);margin:0}
+h1{font-size:2.1rem;line-height:1.2;margin:.3rem 0 .8rem}
+h2{font-size:1.5rem;margin:3rem 0 .8rem;padding-top:.5rem;border-top:3px solid var(--ink);display:inline-block}
+h3{font-size:1.15rem;margin:1.8rem 0 .4rem}
+.outcomes{background:var(--accent-soft);border-radius:10px;padding:1rem 1.25rem}
+.outcomes ul{margin:.4rem 0 0;padding-left:1.2rem}
+.note{font-size:.9rem;color:var(--muted)}
+@media (max-width:640px){h1{font-size:1.7rem}}
+
+/* element colours */
+.el-claim{--c:var(--claim)}.el-grounds{--c:var(--grounds)}.el-warrant{--c:var(--warrant)}
+.el-backing{--c:var(--backing)}.el-qualifier{--c:var(--qualifier)}.el-rebuttal{--c:var(--rebuttal)}
+.tag{display:inline-block;border:2px solid var(--c);color:var(--c);background:#fff;border-radius:6px;padding:0 .5rem;font-weight:700;font-size:.9rem;line-height:1.6}
+
+/* six elements summary */
+.elements{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem;margin:1rem 0}
+.elements div{background:#fff;border:1px solid var(--line);border-left:6px solid var(--c);border-radius:8px;padding:.7rem .9rem}
+.elements strong{color:var(--c)}
+.elements p{margin:.25rem 0 0;font-size:.95rem}
+@media (max-width:640px){.elements{grid-template-columns:1fr}}
+
+/* video */
+.videos{counter-reset:v;list-style:none;padding:0;margin:1rem 0}
+.videos li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1rem;margin:0 0 1rem}
+.videos h3{margin:0 0 .5rem;font-size:1.05rem}
+.videos h3 small{color:var(--muted);font-weight:400}
+video{width:100%;border-radius:8px;background:#000;display:block}
+
+/* Toulmin diagram */
+.diagram{display:grid;grid-template-columns:minmax(0,1.2fr) 2rem minmax(0,1fr) 2rem minmax(0,1.2fr);grid-template-rows:auto auto auto auto auto auto;gap:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:1.1rem;margin:1rem 0;font-size:.92rem}
+.diagram .box{border:2px solid var(--c);border-radius:8px;padding:.45rem .6rem;background:#fff}
+.diagram .box b{display:block;color:var(--c);font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}
+.diagram .v{text-align:center;color:#888;line-height:1.4;font-size:1.1rem}
+.diagram .h{align-self:center;text-align:center;color:#888;font-size:1.1rem}
+.diagram .backing{grid-column:1;grid-row:1}
+.diagram .v1{grid-column:1;grid-row:2}
+.diagram .warrant{grid-column:1;grid-row:3}
+.diagram .v2{grid-column:1;grid-row:4}
+.diagram .grounds{grid-column:1;grid-row:5}
+.diagram .h1{grid-column:2;grid-row:5}
+.diagram .qualifier{grid-column:3;grid-row:5;align-self:center}
+.diagram .h2{grid-column:4;grid-row:5}
+.diagram .claim{grid-column:5;grid-row:5;align-self:center}
+.diagram .v3{grid-column:5;grid-row:6;text-align:center}
+.diagram .rebuttal{grid-column:5;grid-row:7}
+.diagram .empty{color:#aaa;font-style:italic}
+@media (max-width:640px){
+  .diagram{grid-template-columns:1fr;font-size:.95rem}
+  .diagram > *{grid-column:1 !important;grid-row:auto !important}
+  .diagram .h{transform:rotate(90deg)}
+}
+
+/* checks */
+.check{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.1rem 1.25rem;margin:1.5rem 0;box-shadow:0 1px 2px #0000000a}
+.check .label{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:700;margin:0 0 .3rem}
+.check .q{font-weight:600;margin:0 0 .8rem}
+.row{display:flex;gap:.75rem;align-items:center;padding:.45rem .6rem;border-radius:8px;border:1px solid transparent}
+.row + .row{margin-top:.3rem}
+.row .txt{flex:1}
+.row label{flex:1;cursor:pointer}
+.row input[type=checkbox]{width:1.1rem;height:1.1rem}
+.row.ok{background:var(--ok-soft);border-color:#b7dfc2}
+.row.no{background:var(--no-soft);border-color:#f1c2bd}
+select{font:inherit;font-size:.95rem;padding:.3rem .4rem;border:1px solid #b9bcc4;border-radius:6px;background:#fff}
+.grid12{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem}
+.grid12 .row{margin:0}
+.grid12 .row .txt{flex:0 0 2.2rem;font-weight:700}
+.grid12 select{flex:1;min-width:0}
+@media (max-width:640px){.grid12{grid-template-columns:1fr 1fr}}
+button{font:inherit;font-weight:600;border:0;border-radius:8px;padding:.55rem 1.1rem;cursor:pointer;background:var(--accent);color:#fff}
+button.secondary{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #f5b400;outline-offset:2px}
+.actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.9rem}
+.feedback{margin-top:.9rem;border-radius:8px;padding:.8rem 1rem;display:none}
+.feedback.show{display:block}
+.feedback.good{background:var(--ok-soft)}.feedback.part{background:#fff6dc}
+.feedback p{margin:.3rem 0}
+.text{background:#fff;border:1px solid var(--line);border-radius:8px;padding:1rem 1.2rem;margin:1rem 0}
+.text p{margin:.6rem 0}
+.text h4{margin:.2rem 0 .6rem;text-align:center}
+.text sup{font-weight:700;color:var(--accent);font-size:.75rem;margin-left:.1rem}
+.text .seg{border-radius:4px;transition:background .2s}
+.text.reveal .seg{background:color-mix(in srgb, var(--c) 14%, white);box-shadow:inset 0 -2px 0 var(--c)}
+.text.reveal .seg::after{content:" " attr(data-name);font-size:.7rem;font-weight:700;text-transform:uppercase;color:var(--c);letter-spacing:.04em}
+.refs{font-size:.88rem;color:var(--muted)}
+.refs p{margin:.25rem 0;padding-left:1.5rem;text-indent:-1.5rem}
+details{background:#f4f3ef;border-radius:8px;padding:.6rem .9rem;margin:.6rem 0}
+summary{cursor:pointer;font-weight:600;color:var(--accent)}
+details p{margin:.5rem 0}
+textarea{width:100%;font:inherit;font-size:1rem;min-height:4.5rem;padding:.6rem;border:1px solid #b9bcc4;border-radius:8px;resize:vertical}
+.qa{margin:1.3rem 0}
+.qa label{display:block;font-weight:600;margin-bottom:.35rem}
+
+/* annotated essay */
+.essay p{margin:0 0 .4rem}
+.essay .seg{padding:0 .1rem}
+.annos{list-style:none;padding:0;margin:.2rem 0 1rem}
+.annos li{border-left:4px solid var(--c);background:#faf9f6;padding:.45rem .8rem;margin:.4rem 0;font-size:.93rem;border-radius:0 6px 6px 0}
+.annos[hidden]{display:none}
+.toggle{display:flex;align-items:center;gap:.5rem;font-weight:600}
+
+/* builder */
+.cards{list-style:none;padding:0;margin:.8rem 0}
+.cards li{display:flex;gap:.8rem;align-items:center;background:#fff;border:1px solid var(--line);border-radius:8px;padding:.6rem .8rem;margin:.4rem 0}
+.cards li span{flex:1}
+.cards li.ok{background:var(--ok-soft);border-color:#b7dfc2}
+.cards li.no{background:var(--no-soft);border-color:#f1c2bd}
+@media (max-width:640px){.cards li{flex-direction:column;align-items:stretch}}
+.para{background:#fff;border:1px dashed #b9bcc4;border-radius:8px;padding:.8rem 1rem;margin:.8rem 0}
+.hw label{display:flex;align-items:center;gap:.5rem;font-weight:600;margin:1rem 0 .3rem}
+.hw label small{font-weight:400;color:var(--muted)}
+.checklist{list-style:none;padding:0}
+.checklist li{margin:.4rem 0}
+.checklist label{display:flex;gap:.5rem;align-items:flex-start;cursor:pointer}
+.checklist input{margin-top:.35rem}
+footer{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 3rem;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+.next{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem}
+.next a{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:.9rem 1.1rem;text-decoration:none;flex:1}
+.next a small{display:block;color:var(--muted)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="bar">
+    <a class="home" href="index.html">Argumentation</a>
+    <nav class="toc" aria-label="Lesson sections">
+      <ol>
+        <li><a href="#warmup">Introduction</a></li>
+        <li><a href="#method">The method</a></li>
+        <li><a href="#identify">Identify</a></li>
+        <li><a href="#deconstruct">Deconstruct</a></li>
+        <li><a href="#essay">In an essay</a></li>
+        <li><a href="#construct">Construct</a></li>
+        <li><a href="#write">Write</a></li>
+        <li><a href="#conclusion">Conclusion</a></li>
+      </ol>
+    </nav>
+  </div>
+  <div class="progress" aria-hidden="true"><span id="prog"></span></div>
+</header>
+
+<main id="main">
+  <div class="hero">
+    <p class="eyebrow">Approach 2 · about 90 minutes</p>
+    <h1>How to build a convincing argument: the Toulmin method</h1>
+    <p class="note">New to arguments? Start with the <a href="index.html">Introduction: What is an argument?</a></p>
+    <p>The CEA method gives you a simple structure for a paragraph-length argument. The Toulmin method goes further. It gives you six elements for analysing longer, more complex arguments and for building your own, especially when an issue has no absolute truths or perfect solutions.</p>
+    <div class="outcomes">
+      <strong>By the end of the lesson you will have:</strong>
+      <ul>
+        <li>learned the six elements of the Toulmin method</li>
+        <li>identified the elements in short texts and in an essay</li>
+        <li>evaluated how convincing an argument is</li>
+        <li>constructed and written your own Toulmin argument.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ============ warm-up ============ -->
+  <section id="warmup" aria-labelledby="h-warmup">
+    <h2 id="h-warmup">Introduction</h2>
+    <ol class="videos">
+      <li>
+        <h3>1. Introduction <small>· 2 min</small></h3>
+        <video controls preload="metadata" src="media/toulmin-01-intro.mp4"></video>
+      </li>
+    </ol>
+    <h3>Warm-up activity</h3>
+    <p>Note down your answers to the questions from the video. They are saved on this page, so you can come back to them at the end of the lesson.</p>
+    <div class="qa"><label for="w1">What makes an argument believable?</label><textarea id="w1" data-save="l2-w1"></textarea></div>
+    <div class="qa"><label for="w2">What features make you distrust an argument or claim?</label><textarea id="w2" data-save="l2-w2"></textarea></div>
+    <div class="qa"><label for="w3">What steps do you take when trying to write a convincing argument?</label><textarea id="w3" data-save="l2-w3"></textarea></div>
+  </section>
+
+  <!-- ============ method ============ -->
+  <section id="method" aria-labelledby="h-method">
+    <h2 id="h-method">The Toulmin method explained</h2>
+    <p>Watch the two videos in order. Together they take about 18 minutes. Pause whenever you need to and use the summary below the videos to check your understanding.</p>
+    <ol class="videos">
+      <li>
+        <h3>2. About the Toulmin method <small>· 3 min</small></h3>
+        <video controls preload="metadata" src="media/toulmin-02-about.mp4"></video>
+      </li>
+      <li>
+        <h3>3. The six elements, with a purr-fect example <small>· 15 min</small></h3>
+        <video controls preload="metadata" src="media/toulmin-03-six-elements.mp4"></video>
+      </li>
+    </ol>
+
+    <h3>Summary: the six elements</h3>
+    <p>The Toulmin method was developed by the British philosopher Stephen Toulmin as a structure for analysing arguments. Its elements are clear and well defined, which helps both readers and writers.</p>
+    <div class="elements">
+      <div class="el-claim"><strong>Claim</strong><p>The statement (opinion, point, thesis, etc.) that the writer wants the audience to believe is true or agree with.</p></div>
+      <div class="el-grounds"><strong>Grounds</strong><p>The evidence that informs your claim: reasoning, facts, data and other evidence. Think of this as the reason why you are making your claim.</p></div>
+      <div class="el-warrant"><strong>Warrant</strong><p>The connection between the claim and the grounds. It explains why the evidence supports the claim. Warrants can be implicit, depending on what the audience already knows.</p></div>
+      <div class="el-backing"><strong>Backing</strong><p>Extra support for the warrant or grounds. If the warrant is implied, the backing gives specific evidence that justifies it. Credible sources make a claim more valid.</p></div>
+      <div class="el-qualifier"><strong>Qualifier</strong><p>Shows how certain the writer is and that the claim may not be true in all situations: <em>some, more likely, almost all, probably, could, may, should</em>. Words like <em>never</em> and <em>always</em> are hard to believe.</p></div>
+      <div class="el-rebuttal"><strong>Rebuttal</strong><p>Addresses opposing points of view and pre-empts counterarguments. It shows you as a careful, unbiased thinker, not someone imposing a single interpretation.</p></div>
+    </div>
+
+    <h3>A purr-fect example</h3>
+    <p>Here is the example from the videos, with all six elements in place.</p>
+    <div class="diagram" id="cat-diagram" role="figure" aria-label="Toulmin diagram of the cat example"></div>
+  </section>
+
+  <!-- ============ identify ============ -->
+  <section id="identify" aria-labelledby="h-identify">
+    <h2 id="h-identify">Identifying the six elements in a text</h2>
+    <div class="check" id="task1">
+      <p class="label">Task 1</p>
+      <p class="q">The short text below contains all six elements of the Toulmin method. Choose the element that each numbered part represents.</p>
+      <div class="text" id="t1-text">
+        <h4>“Vaping in Public Places <span class="seg el-qualifier" data-name="qualifier">Should</span><sup>1</sup> be Banned”</h4>
+        <p><span class="seg el-claim" data-name="claim">Vaping in indoor public places should be banned</span><sup>2</sup> <span class="seg el-grounds" data-name="grounds">because it exposes other people, especially children and pregnant women, to the aerosol that e-cigarettes release</span><sup>3</sup>. <span class="seg el-grounds" data-name="grounds">Vaping in enclosed spaces may also trigger symptoms in people who have asthma or other breathing conditions</span><sup>4</sup>. Public health reports have found that e-cigarette aerosol is not harmless water vapour: it <span class="seg el-qualifier" data-name="qualifier">can</span><sup>5</sup> <span class="seg el-grounds" data-name="grounds">contain nicotine and other potentially harmful substances (U.S. Department of Health and Human Services, 2016)</span><sup>6</sup>.</p>
+        <p><span class="seg el-warrant" data-name="warrant">People should not be exposed to health risks they have not chosen in public places they cannot avoid</span><sup>7</sup>. <span class="seg el-backing" data-name="backing">This principle is already accepted for tobacco: smoke-free laws exist to protect non-smokers from second-hand smoke, not to protect smokers from themselves</span><sup>8</sup>. <span class="seg el-backing" data-name="backing">For the same reason, the World Health Organization has recommended that e-cigarettes should not be used indoors where smoking is banned until their exhaled vapour is shown to be harmless to bystanders (World Health Organization, 2014)</span><sup>9</sup>.</p>
+        <p><span class="seg el-rebuttal" data-name="rebuttal">While it can be said that vaping is less harmful than smoking, being less harmful to the user is not the same as being harmless to the people nearby</span><sup>10</sup>. <span class="seg el-rebuttal" data-name="rebuttal">It is also true that the long-term effects of second-hand vapour are still being studied; however, this uncertainty is a reason for caution, not for allowing vaping wherever people choose</span><sup>11</sup>. <span class="seg el-claim" data-name="claim">Vaping in indoor public places, therefore, should be banned</span><sup>12</sup>.</p>
+        <div class="refs"><p><strong>References</strong></p>
+          <p>U.S. Department of Health and Human Services (2016) <em>E-cigarette use among youth and young adults: a report of the Surgeon General</em>. Atlanta, GA: U.S. Department of Health and Human Services, Centers for Disease Control and Prevention.</p>
+          <p>World Health Organization (2014) <em>Electronic nicotine delivery systems: report by WHO</em>. Conference of the Parties to the WHO Framework Convention on Tobacco Control, sixth session, Moscow, 13–18 October.</p>
+        </div>
+      </div>
+      <div class="grid12" id="t1-grid"></div>
+      <div class="actions"><button type="button" id="t1-check">Check answers</button><button type="button" class="secondary" id="t1-show">Show colour-coded answers</button><button type="button" class="secondary" id="t1-reset">Try again</button></div>
+      <div class="feedback" id="t1-fb" aria-live="polite"><p class="score"></p></div>
+      <details><summary>Discuss: which parts could be labelled differently?</summary>
+        <p>The labels are a tool for thinking, not the goal. Before reading on, decide which parts you were least sure about and why.</p>
+        <p><strong>[6]</strong> cites a source, so some readers label it backing. But it supports the grounds (what the aerosol contains), not the warrant, so it works as evidence for the claim. In Toulmin’s model, backing supports the warrant.</p>
+        <p><strong>[8] and [9]</strong> both back the warrant, in different ways: [8] shows the principle is already accepted for tobacco, and [9] adds the authority of the WHO. You could argue that [9] also supports the claim directly.</p>
+        <p><strong>“Indoor”</strong> in the claim narrows what the writer is arguing for. This limits the claim in the way a qualifier does, and makes it easier to defend than a ban on vaping everywhere.</p>
+        <p>What matters is whether each job is done: is there a clear claim, evidence for it, a reason the evidence supports it, support for that reason, an honest statement of certainty, and an answer to the other side?</p>
+      </details>
+    </div>
+
+    <div class="check" id="task2">
+      <p class="label">Task 2: a focus on qualifiers</p>
+      <p class="q">Read the first paragraph of the text again and select the three words or phrases the writer uses to qualify the argument.</p>
+      <div class="row"><input type="checkbox" id="q-should" data-correct><label for="q-should">should be banned</label></div>
+      <div class="row"><input type="checkbox" id="q-especially"><label for="q-especially">children and pregnant women</label></div>
+      <div class="row"><input type="checkbox" id="q-may" data-correct><label for="q-may">may also trigger symptoms</label></div>
+      <div class="row"><input type="checkbox" id="q-reports"><label for="q-reports">public health reports have found</label></div>
+      <div class="row"><input type="checkbox" id="q-can" data-correct><label for="q-can">it can contain</label></div>
+      <div class="row"><input type="checkbox" id="q-water"><label for="q-water">not harmless water vapour</label></div>
+      <div class="actions"><button type="button" data-action="check">Check answers</button><button type="button" class="secondary" data-action="reset">Try again</button></div>
+      <div class="feedback" aria-live="polite"><p class="score"></p>
+        <p><strong>should be banned.</strong> <em>Should</em> is a modal verb that is used to show you are giving advice or making a recommendation. By using <em>should</em> here it is clear that the writer is respecting the reader’s decision-making and inviting them to analyse the writer’s argument and make their own decision. This builds trust with the reader by suggesting you are open to different points of view and not just blindly choosing one side of an argument. This in turn makes them more likely to view your argument with an open mind. Compare it to: <em>Ban vaping in public places!</em> This is an order and makes the reader think you are telling them what to do and cannot be questioned. How does this make you feel compared to being given advice?</p>
+        <p><strong>may also trigger symptoms.</strong> This acknowledges the complexity of the situation: not everyone with asthma reacts in the same way. This is something the reader is likely to know, so if the writer did not use hedging language here they would be suspicious. Compare it to: <em>Vaping in enclosed spaces triggers symptoms in people who have asthma.</em></p>
+        <p><strong>it can contain.</strong> Using <em>can</em> shows the reader you are careful and only claim what the evidence supports: what is in the aerosol varies from product to product. This builds trust, as it suggests you are careful in your research and the claims you make. Therefore, the reader is more likely to see your argument as valid. Compare it to: <em>it contains harmful substances.</em></p>
+      </div>
+    </div>
+    <p class="note">Qualifiers are a form of hedging language. Hedging is an important feature of academic writing, and it is worth practising.</p>
+  </section>
+
+  <!-- ============ deconstruct ============ -->
+  <section id="deconstruct" aria-labelledby="h-deconstruct">
+    <h2 id="h-deconstruct">Deconstructing an argument</h2>
+    <p class="note">The passage below and the essay in the next section were written for this lesson. The studies, places, organisations and figures they mention are illustrative, not real.</p>
+    <p>The passage below argues in support of free public transport for university students. Read it and look for the different parts of Toulmin’s model. Then answer the questions below the passage and compare your answers with the model answers.</p>
+    <div class="text">
+      <h4>Free public transport for students</h4>
+      <p>With student car use in Westbridge rising over the past ten years, the city has debated how, or whether, to reduce congestion around its two university campuses. One promising option, already tried in several European cities, is to make buses and trams free for students (Westbridge City Council, 2024). This would address the fact that almost 40% of Westbridge students now drive to campus at least three days a week, and that most of these journeys are under five kilometres (Westbridge Transport Survey, 2023). At the same time, a monthly student bus pass now costs more than a month of campus parking (Westbridge Students’ Union, 2024). Assuming that cost matters more to students than convenience when they choose how to travel, removing fares while raising campus parking charges would encourage many students to leave their cars at home.</p>
+      <p>There is evidence that price, more than habit, shapes how people travel. When the nearby town of Elmford cut its bus fares by half in 2019, bus use rose by a quarter within a year (Elmford Borough Council, 2020). Although some might argue that students are more attached to their cars than the general public, it is the cost of each journey that the scheme aims to change, not attitudes to driving. Others might object that free travel would cost the city too much; however, much of the cost could be met from higher parking charges on campus. The scheme would also only work if buses ran often enough to compete with driving, so extra services would be needed at peak times (Westbridge City Council, 2024). If these conditions are met, free public transport could, and should, become the normal way for students to reach campus.</p>
+      <div class="refs"><p><strong>References</strong> (fictional, for practice)</p>
+        <p>Elmford Borough Council (2020) <em>Bus fare reduction: one-year review</em>. Elmford: Elmford Borough Council.</p>
+        <p>Westbridge City Council (2024) <em>Options for reducing campus congestion</em>. Westbridge: Westbridge City Council.</p>
+        <p>Westbridge Students’ Union (2024) <em>Cost of student travel</em>. Westbridge: Westbridge Students’ Union.</p>
+        <p>Westbridge Transport Survey (2023) <em>Annual travel-to-campus survey</em>. Westbridge: Westbridge City Council.</p>
+      </div>
+    </div>
+
+    <div class="qa"><label for="d1">1. What is the author’s claim in this piece?</label><textarea id="d1" data-save="l2-d1"></textarea>
+      <details><summary>Model answer</summary><p>The claim is stated in two places: at the beginning, where the author calls free travel for students a promising option, and again at the end, where the author writes that free public transport <em>could, and should, become the normal way for students to reach campus</em>. Together these condense the main point: free public transport for students has a good chance of reducing car use and should be introduced.</p></details></div>
+    <div class="qa"><label for="d2">2. Where does the author present evidence in this piece?</label><textarea id="d2" data-save="l2-d2"></textarea>
+      <details><summary>Model answer</summary><p>The main evidence is statistical and shows the need for a change: almost 40% of students drive to campus at least three days a week, most of these journeys are under five kilometres, and a monthly bus pass now costs more than a month of campus parking.</p></details></div>
+    <div class="qa"><label for="d3">3. What is the warrant in this piece? Is it stated explicitly?</label><textarea id="d3" data-save="l2-d3"></textarea>
+      <details><summary>Model answer</summary><p>The author argues that free travel would reduce student car use, so the warrant linking the evidence to the claim is that students choose how to travel largely on the basis of cost. It is stated explicitly: <em>Assuming that cost matters more to students than convenience when they choose how to travel…</em></p></details></div>
+    <div class="qa"><label for="d4">4. Where does the author present backing for the warrant?</label><textarea id="d4" data-save="l2-d4"></textarea>
+      <details><summary>Model answer</summary><p>The backing is the example of Elmford, where halving bus fares was followed by a rise in bus use of a quarter within a year.</p></details></div>
+    <div class="qa"><label for="d5">5. Does the author rebut possible counterarguments?</label><textarea id="d5" data-save="l2-d5"></textarea>
+      <details><summary>Model answer</summary><p>Yes. The author raises two counterarguments and responds to each. To the objection that students are attached to their cars, the author replies that the scheme targets the cost of each journey, not attitudes to driving. To the objection that free travel would be too expensive, the author replies that higher parking charges could meet much of the cost. The author also concedes that the scheme depends on frequent buses.</p></details></div>
+    <div class="qa"><label for="d6">6. How does the author qualify the claim?</label><textarea id="d6" data-save="l2-d6"></textarea>
+      <details><summary>Model answer</summary><p>The claim is qualified by conditions: it works <em>if these conditions are met</em>, including extra services at peak times. The author also uses modal verbs (<em>could, and should</em>), says it would encourage <em>many</em> students rather than all, and gives the figure as <em>almost</em> 40%.</p></details></div>
+    <div class="qa"><label for="d7">7. How would you judge the quality of this argument? Did the author provide strong evidence supported by the warrant and backing? How well did the author address counterarguments and qualify the claim?</label><textarea id="d7" data-save="l2-d7"></textarea>
+      <details><summary>Points you might make</summary><p>The evidence is relevant and specific to the city. The backing is weaker than it first looks: Elmford is a different place, and its figures are about the general public, not students, so the author relies on an analogy. The rebuttal on cost is plausible but gives no figures. The qualifiers are well chosen, and the conditions at the end make the claim more believable. Overall, a reasonably convincing argument that would be stronger with evidence about students specifically.</p></details></div>
+  </section>
+
+  <!-- ============ essay ============ -->
+  <section id="essay" aria-labelledby="h-essay">
+    <h2 id="h-essay">Toulmin elements in an essay</h2>
+    <p>Longer texts use the same elements, but they are spread across paragraphs. Read the short essay below first. Then switch on the annotations to see how the writer builds the argument.</p>
+    <p><label class="toggle"><input type="checkbox" id="anno-toggle"> Show annotations</label></p>
+    <div class="text essay" id="essay-text">
+      <h4>Should universities rely on AI detectors?</h4>
+      <p>Since generative AI tools became widely available, universities have looked for ways to tell whether students wrote their own assignments. One popular answer has been AI-detection software, which gives a piece of writing a score for how likely it is to have been produced by a machine. <span class="seg el-claim" data-name="claim">Universities should not treat these scores as evidence of misconduct</span>, <span class="seg el-qualifier" data-name="qualifier">at least not on their own</span>.</p>
+      <ul class="annos" hidden>
+        <li class="el-claim">The main claim comes at the end of the introduction, as the thesis statement.</li>
+        <li class="el-qualifier">The qualifier <em>at least not on their own</em> acknowledges readers who see some value in detectors. The writer is not saying the scores are useless.</li>
+      </ul>
+      <p><span class="seg el-grounds" data-name="grounds">Detection tools make mistakes, and their mistakes do not fall evenly. Independent tests have found that they flag some human-written texts as AI-generated, and that writing by students using English as an additional language tends to be flagged more often than writing by native speakers.</span> <span class="seg el-warrant" data-name="warrant">A procedure that can label honest students as cheats, and does so more often for some groups than others, is not a fair basis for a misconduct decision.</span> <span class="seg el-backing" data-name="backing">Universities already accept this principle elsewhere: a plagiarism-software match report is treated as a prompt for a lecturer to look more closely, not as proof in itself.</span></p>
+      <ul class="annos" hidden>
+        <li class="el-grounds">The grounds give two reasons for the claim: detectors make errors, and the errors affect some students more than others.</li>
+        <li class="el-warrant">The warrant is stated explicitly. It links unreliable tools to unfair decisions, which the reader needs in order to accept the claim.</li>
+        <li class="el-backing">The backing supports the warrant with a comparison readers will recognise: universities already treat plagiarism reports as a starting point, not as proof.</li>
+      </ul>
+      <p><span class="seg el-rebuttal" data-name="rebuttal">Supporters of detectors argue that, without them, staff have no practical way to check thousands of assignments. This is a real problem, but it is an argument for better assessment design, such as drafts, writing in class and short conversations about submitted work, rather than for relying on a tool that cannot show how it reached its score.</span> <span class="seg el-qualifier" data-name="qualifier">Until detectors can explain their judgements and show that they treat all students equally,</span> <span class="seg el-claim" data-name="claim">their scores should start a conversation, not end one.</span></p>
+      <ul class="annos" hidden>
+        <li class="el-rebuttal">The rebuttal states the strongest counterargument fairly, agrees that it identifies a real problem, then answers it. This makes the writer look careful rather than one-sided.</li>
+        <li class="el-qualifier">A second qualifier sets the conditions under which the writer’s view might change.</li>
+        <li class="el-claim">The claim is restated in the conclusion in a memorable form.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ construct ============ -->
+  <section id="construct" aria-labelledby="h-construct">
+    <h2 id="h-construct">Constructing a Toulmin argument</h2>
+    <p>When you write your own argument, start with the claim, then ask: what are my grounds? Why do they support the claim (warrant)? What can back that up? How certain am I (qualifier)? What would someone who disagrees say (rebuttal)?</p>
+    <div class="check" id="builder">
+      <p class="label">Build the argument</p>
+      <p class="q">These six parts of an argument are mixed up. Choose the element for each one. When they are all correct, the argument will be built for you.</p>
+      <ul class="cards" id="b-cards"></ul>
+      <div class="actions"><button type="button" id="b-check">Check and build</button><button type="button" class="secondary" id="b-reset">Try again</button></div>
+      <div class="feedback" id="b-fb" aria-live="polite"><p class="score"></p></div>
+      <div id="b-result" hidden>
+        <div class="diagram" id="b-diagram" role="figure" aria-label="Your completed Toulmin diagram"></div>
+        <p><strong>As a paragraph: claim first, as the topic sentence</strong></p>
+        <div class="para">The university library will <strong>most likely</strong> be crowded this week. Final exams begin next Monday, and students spend more time studying in the library in the days before exams. Last year, the library’s entry records showed that visits doubled in the week before exams. This may change, however, if the new study centre on the east campus opens as planned.</div>
+        <p class="note">This is the order you will use most in academic writing. The claim opens the paragraph as the topic sentence, so the reader knows what the paragraph will argue. The grounds, warrant and backing then support it, and the rebuttal comes last.</p>
+        <p><strong>An alternative: grounds first</strong></p>
+        <div class="para">Final exams begin next Monday, and students spend more time studying in the library in the days before exams; last year, the library’s entry records showed that visits doubled in the week before exams. <strong>Most likely</strong>, the university library will be crowded this week, unless the new study centre on the east campus opens as planned.</div>
+        <p class="note">Writers can also order the elements for effect. Here the grounds come first so that the claim feels like a conclusion the reader has been led to.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ write ============ -->
+  <section id="write" aria-labelledby="h-write">
+    <h2 id="h-write">Write using the Toulmin method</h2>
+    <p>Now build an argument of your own. Choose a claim you could defend in a short paragraph, for example about your university, your city or a current issue in your subject. Fill in each element, then build your diagram and write it up as a paragraph.</p>
+    <p class="note">Your answers are saved in this browser only. Nothing is sent anywhere.</p>
+    <div class="hw" id="hw">
+      <label for="hw-claim"><span class="tag el-claim">Claim</span><small>What do you want the reader to believe?</small></label><textarea id="hw-claim" data-save="hw-claim" data-el="claim"></textarea>
+      <label for="hw-grounds"><span class="tag el-grounds">Grounds</span><small>What evidence or reasons inform your claim?</small></label><textarea id="hw-grounds" data-save="hw-grounds" data-el="grounds"></textarea>
+      <label for="hw-warrant"><span class="tag el-warrant">Warrant</span><small>Why does the evidence support the claim?</small></label><textarea id="hw-warrant" data-save="hw-warrant" data-el="warrant"></textarea>
+      <label for="hw-backing"><span class="tag el-backing">Backing</span><small>What credible source supports your warrant or grounds?</small></label><textarea id="hw-backing" data-save="hw-backing" data-el="backing"></textarea>
+      <label for="hw-qualifier"><span class="tag el-qualifier">Qualifier</span><small>How certain are you? Which words show it?</small></label><textarea id="hw-qualifier" data-save="hw-qualifier" data-el="qualifier"></textarea>
+      <label for="hw-rebuttal"><span class="tag el-rebuttal">Rebuttal</span><small>What would someone who disagrees say, and how do you answer?</small></label><textarea id="hw-rebuttal" data-save="hw-rebuttal" data-el="rebuttal"></textarea>
+      <div class="actions"><button type="button" id="hw-build">Build my diagram</button></div>
+      <div class="diagram" id="hw-diagram" role="figure" aria-label="Your Toulmin diagram" hidden></div>
+      <div class="qa"><label for="hw-para">Now write your argument as a paragraph. Order the elements for effect.</label><textarea id="hw-para" data-save="hw-para" style="min-height:9rem"></textarea></div>
+      <p><strong>Before you finish, check your paragraph:</strong></p>
+      <ul class="checklist">
+        <li><label><input type="checkbox"> My claim is in my own words, clear, and qualified.</label></li>
+        <li><label><input type="checkbox"> My grounds are relevant to the claim, not just to the general topic.</label></li>
+        <li><label><input type="checkbox"> My warrant is stated if my reader might not see the connection.</label></li>
+        <li><label><input type="checkbox"> My backing comes from a credible source.</label></li>
+        <li><label><input type="checkbox"> I avoided <em>always</em>, <em>never</em> and <em>all</em> unless I can prove them.</label></li>
+        <li><label><input type="checkbox"> I stated a counterargument fairly before answering it.</label></li>
+      </ul>
+      <div class="actions"><button type="button" class="secondary" id="hw-copy">Copy my paragraph</button></div>
+      <p class="note" id="hw-copied" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- ============ conclusion ============ -->
+  <section id="conclusion" aria-labelledby="h-conclusion">
+    <h2 id="h-conclusion">In conclusion</h2>
+    <p>In this lesson you have used the six elements of the Toulmin method to analyse arguments in short texts and in an essay, and to build one of your own. A claim on its own is only an opinion. Grounds, a warrant and backing give the reader reasons to believe it. Qualifiers and rebuttals show that you have thought about when your claim might not hold, and that makes it more believable, not less.</p>
+    <p>Look back at your <a href="#warmup">warm-up answers</a>. What would you add now about what makes an argument believable, and about the steps you take to write one?</p>
+    <h3>Was our original argument convincing?</h3>
+    <p>Remember our claim: <em>most likely, there is a cat nearby</em>. Watch to find out.</p>
+    <ol class="videos"><li><h3>4. Was there a cat nearby? <small>· 30 sec</small></h3><video controls preload="metadata" src="media/toulmin-05-conclusion.mp4"></video></li></ol>
+    <div class="next">
+      <a href="lesson1-cea.html"><small>Another approach</small>← The CEA method</a>
+      <a href="index.html"><small>Back to</small>Introduction: What is an argument?</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>The Toulmin method. Designed, written and presented by John Rodenhurst. Originally taught as a Moodle lesson with video (2020); rebuilt in HTML5 (2026).</p>
+</footer>
+
+<script>
+(function(){
+  var NAMES = {claim:'Claim',grounds:'Grounds',warrant:'Warrant',backing:'Backing',qualifier:'Qualifier',rebuttal:'Rebuttal'};
+  var ORDER = ['claim','grounds','warrant','backing','qualifier','rebuttal'];
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function optionList(){ return '<option value="">Choose…</option>' + ORDER.map(function(k){return '<option value="'+k+'">'+NAMES[k]+'</option>';}).join(''); }
+
+  // ---------- Toulmin diagram ----------
+  function drawDiagram(el, d){
+    function box(k){
+      var v = (d[k]||'').trim();
+      return '<div class="box '+k+' el-'+k+'"><b>'+NAMES[k]+'</b>'+(v?esc(v).replace(/\n/g,'<br>'):'<span class="empty">not written yet</span>')+'</div>';
+    }
+    el.innerHTML = box('backing') + '<div class="v v1" aria-hidden="true">↓</div>' + box('warrant') + '<div class="v v2" aria-hidden="true">↓</div>' +
+      box('grounds') + '<div class="h h1" aria-hidden="true">→</div>' + box('qualifier') + '<div class="h h2" aria-hidden="true">→</div>' + box('claim') +
+      '<div class="v v3" aria-hidden="true">↑</div>' + box('rebuttal');
+  }
+  drawDiagram(document.getElementById('cat-diagram'), {
+    claim:'There is a cat nearby.',
+    grounds:'1. There is “meowing” outside my door.\n2. We are in Istanbul.',
+    warrant:'1. Cats meow.\n2. Istanbul has many stray cats.',
+    backing:'1. Around 150,000 cats roam free in Istanbul (New York Times, 2019).\n2. A family of cats lives in my building.',
+    qualifier:'Most likely',
+    rebuttal:'It could be the neighbours’ child, who likes to make animal noises.'
+  });
+
+  // ---------- Task 1 ----------
+  var t1Answers = ['qualifier','claim','grounds','grounds','qualifier','grounds','warrant','backing','backing','rebuttal','rebuttal','claim'];
+  var grid = document.getElementById('t1-grid');
+  grid.innerHTML = t1Answers.map(function(a,i){
+    return '<div class="row"><span class="txt">['+(i+1)+']</span><select data-answer="'+a+'" aria-label="Part '+(i+1)+'">'+optionList()+'</select></div>';
+  }).join('');
+  var t1fb = document.getElementById('t1-fb');
+  document.getElementById('t1-check').addEventListener('click', function(){
+    var right=0, answered=0;
+    grid.querySelectorAll('.row').forEach(function(r){
+      var s=r.querySelector('select'); if(s.value) answered++;
+      var ok = s.value===s.dataset.answer; if(ok) right++;
+      r.classList.toggle('ok',ok); r.classList.toggle('no',!ok);
+    });
+    t1fb.querySelector('.score').innerHTML = !answered ? 'Choose an element for each part first.' :
+      (right===12 ? '<strong>Well done – all 12 correct.</strong>' : '<strong>'+right+' of 12 correct.</strong> Look again at the ones marked in red, or show the colour-coded answers.');
+    t1fb.className = 'feedback show ' + (right===12?'good':'part');
+  });
+  document.getElementById('t1-show').addEventListener('click', function(){
+    var t = document.getElementById('t1-text'); var on = t.classList.toggle('reveal');
+    this.textContent = on ? 'Hide colour-coded answers' : 'Show colour-coded answers';
+  });
+  document.getElementById('t1-reset').addEventListener('click', function(){
+    grid.querySelectorAll('select').forEach(function(s){s.value='';});
+    grid.querySelectorAll('.row').forEach(function(r){r.classList.remove('ok','no');});
+    document.getElementById('t1-text').classList.remove('reveal');
+    document.getElementById('t1-show').textContent='Show colour-coded answers';
+    t1fb.className='feedback';
+  });
+
+  // ---------- generic multi-select check (Task 2) ----------
+  document.querySelectorAll('#task2').forEach(function(box){
+    var fb = box.querySelector('.feedback');
+    box.addEventListener('click', function(e){
+      var act = e.target.dataset && e.target.dataset.action; if(!act) return;
+      var inputs = box.querySelectorAll('input');
+      if(act==='reset'){ inputs.forEach(function(i){i.checked=false;}); box.querySelectorAll('.row').forEach(function(r){r.classList.remove('ok','no');}); fb.className='feedback'; return; }
+      var right=0, wrong=0, any=0;
+      inputs.forEach(function(i){
+        var r=i.closest('.row'), should=i.hasAttribute('data-correct');
+        r.classList.remove('ok','no');
+        if(i.checked){ any++; if(should){right++; r.classList.add('ok');} else {wrong++; r.classList.add('no');} }
+        else if(should){ r.classList.add('no'); }
+      });
+      var score = Math.max(0,right-wrong);
+      fb.querySelector('.score').innerHTML = !any ? 'Select your answers first.' : (score===3 ? '<strong>Well done – all three found.</strong>' : '<strong>'+score+' of 3 correct.</strong> Read the explanations below.');
+      fb.className = 'feedback show ' + (score===3?'good':'part');
+    });
+  });
+
+  // ---------- essay annotations ----------
+  document.getElementById('anno-toggle').addEventListener('change', function(){
+    var essay = document.getElementById('essay-text');
+    essay.classList.toggle('reveal', this.checked);
+    essay.querySelectorAll('.annos').forEach(function(u){ u.hidden = !this.checked; }, this);
+  });
+
+  // ---------- builder ----------
+  var bItems = [
+    {el:'rebuttal', t:'…unless the new study centre on the east campus opens as planned.'},
+    {el:'grounds', t:'Final exams begin next Monday.'},
+    {el:'claim', t:'The university library will be crowded this week.'},
+    {el:'backing', t:'Last year, the library’s entry records showed that visits doubled in the week before exams.'},
+    {el:'qualifier', t:'Most likely'},
+    {el:'warrant', t:'Students spend more time studying in the library in the days before exams.'}
+  ];
+  var cards = document.getElementById('b-cards');
+  cards.innerHTML = bItems.map(function(it,i){
+    return '<li><span>'+esc(it.t)+'</span><select data-answer="'+it.el+'" aria-label="Element for: '+esc(it.t)+'">'+optionList()+'</select></li>';
+  }).join('');
+  var bfb = document.getElementById('b-fb');
+  document.getElementById('b-check').addEventListener('click', function(){
+    var right=0, answered=0;
+    cards.querySelectorAll('li').forEach(function(li){
+      var s=li.querySelector('select'); if(s.value) answered++;
+      var ok=s.value===s.dataset.answer; if(ok) right++;
+      li.classList.toggle('ok',ok); li.classList.toggle('no',!ok);
+    });
+    var done = right===bItems.length;
+    bfb.querySelector('.score').innerHTML = !answered ? 'Choose an element for each part first.' :
+      (done ? '<strong>All six correct. Here is your argument.</strong>' : '<strong>'+right+' of 6 correct.</strong> Tip: find the claim first, then ask which sentence explains <em>why</em> the grounds lead to it.');
+    bfb.className='feedback show '+(done?'good':'part');
+    var res = document.getElementById('b-result');
+    if(done){
+      var d={}; bItems.forEach(function(it){ d[it.el]=it.t.replace(/^…/,'').replace(/^unless/,'Unless'); });
+      drawDiagram(document.getElementById('b-diagram'), d);
+      res.hidden=false;
+    } else { res.hidden=true; }
+  });
+  document.getElementById('b-reset').addEventListener('click', function(){
+    cards.querySelectorAll('select').forEach(function(s){s.value='';});
+    cards.querySelectorAll('li').forEach(function(li){li.classList.remove('ok','no');});
+    bfb.className='feedback'; document.getElementById('b-result').hidden=true;
+  });
+
+  // ---------- homework ----------
+  document.getElementById('hw-build').addEventListener('click', function(){
+    var d={}; document.querySelectorAll('#hw textarea[data-el]').forEach(function(t){ d[t.dataset.el]=t.value; });
+    var dg=document.getElementById('hw-diagram'); drawDiagram(dg,d); dg.hidden=false;
+  });
+  document.getElementById('hw-copy').addEventListener('click', function(){
+    var txt=document.getElementById('hw-para').value, msg=document.getElementById('hw-copied');
+    if(!txt.trim()){ msg.textContent='Write your paragraph first.'; return; }
+    if(navigator.clipboard){ navigator.clipboard.writeText(txt).then(function(){msg.textContent='Copied.';},function(){msg.textContent='Copy did not work here. Select the text and copy it manually.';}); }
+    else { msg.textContent='Select the text and copy it manually.'; }
+  });
+
+  // ---------- save notes in this browser ----------
+  document.querySelectorAll('textarea[data-save]').forEach(function(t){
+    var k='arg-'+t.dataset.save;
+    try{ var v=localStorage.getItem(k); if(v) t.value=v; }catch(e){}
+    t.addEventListener('input',function(){ try{ localStorage.setItem(k,t.value); }catch(e){} });
+  });
+
+  // ---------- nav highlighting and progress ----------
+  var links=Array.prototype.slice.call(document.querySelectorAll('nav.toc a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  var prog=document.getElementById('prog');
+  function onScroll(){
+    var y=window.scrollY+120, idx=0;
+    secs.forEach(function(s,i){ if(s && s.offsetTop<=y) idx=i; });
+    links.forEach(function(a,i){ a.classList.toggle('active',i===idx); });
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    prog.style.width=(h>0?Math.min(100,window.scrollY/h*100):0)+'%';
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+})();
+</script>
+</body>
+</html>

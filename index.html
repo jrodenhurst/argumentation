@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Argumentation for academic writing</title>
+<style>
+:root{
+  --ink:#1d2330; --muted:#5a6272; --paper:#fbfaf7; --card:#ffffff; --line:#e3e1da;
+  --accent:#0b5f73; --accent-soft:#e4f1f3; --ok:#1d7a3a; --ok-soft:#e5f4e9; --no:#b3261e; --no-soft:#fbe9e7;
+  --claim:#7b2fa8; --evidence:#1f8a3a; --analysis:#c0392b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;font-size:1.0625rem}
+a{color:var(--accent)}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:#fff;padding:.5rem 1rem;z-index:10}
+header.top{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff}
+header.top .bar{max-width:62rem;margin:0 auto;display:flex;align-items:center;gap:1rem;padding:.6rem 1.25rem}
+header.top .bar a.home{color:#fff;text-decoration:none;font-weight:600;white-space:nowrap}
+nav.toc{overflow-x:auto;flex:1}
+nav.toc ol{list-style:none;margin:0;padding:0;display:flex;gap:.25rem}
+nav.toc a{display:block;color:#d6dbe4;text-decoration:none;font-size:.875rem;padding:.3rem .6rem;border-radius:999px;white-space:nowrap}
+nav.toc a:hover,nav.toc a.active{background:#ffffff22;color:#fff}
+.progress{height:3px;background:#ffffff22}.progress span{display:block;height:100%;width:0;background:#7fd1dc;transition:width .2s}
+main{max-width:46rem;margin:0 auto;padding:2rem 1.25rem 5rem}
+.hero{padding:1.5rem 0 1rem;border-bottom:1px solid var(--line);margin-bottom:2rem}
+.eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:.8rem;color:var(--muted);margin:0}
+h1{font-size:2.1rem;line-height:1.2;margin:.3rem 0 .8rem}
+h2{font-size:1.5rem;margin:3rem 0 .8rem;padding-top:.5rem;border-top:3px solid var(--ink);display:inline-block}
+h3{font-size:1.15rem;margin:1.8rem 0 .4rem}
+.outcomes{background:var(--accent-soft);border-radius:10px;padding:1rem 1.25rem}
+.outcomes ul{margin:.4rem 0 0;padding-left:1.2rem}
+blockquote{margin:1.2rem 0;padding:.8rem 1.2rem;border-left:4px solid var(--accent);background:#fff;border-radius:0 8px 8px 0}
+.note{font-size:.9rem;color:var(--muted)}
+.cea{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin:1.2rem 0}
+.cea div{background:#fff;border:1px solid var(--line);border-top:6px solid;border-radius:8px;padding:.9rem}
+.cea strong{display:block;font-size:1.1rem;margin-bottom:.3rem}
+.cea .c{border-top-color:var(--claim)}.cea .c strong{color:var(--claim)}
+.cea .e{border-top-color:var(--evidence)}.cea .e strong{color:var(--evidence)}
+.cea .a{border-top-color:var(--analysis)}.cea .a strong{color:var(--analysis)}
+.cea p{margin:.3rem 0;font-size:.95rem}
+@media (max-width:640px){.cea{grid-template-columns:1fr}h1{font-size:1.7rem}}
+.check{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.1rem 1.25rem;margin:1.5rem 0;box-shadow:0 1px 2px #0000000a}
+.check .label{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:700;margin:0 0 .3rem}
+.check .q{font-weight:600;margin:0 0 .8rem}
+.check ol.items{padding-left:1.4rem;margin:.4rem 0 1rem}
+.check ol.items li{margin:.5rem 0}
+.row{display:flex;gap:.75rem;align-items:flex-start;padding:.55rem .6rem;border-radius:8px;border:1px solid transparent}
+.row + .row{margin-top:.35rem}
+.row .txt{flex:1}
+.row select{font:inherit;font-size:.95rem;padding:.3rem .4rem;border:1px solid #b9bcc4;border-radius:6px;background:#fff;max-width:16rem}
+.row label{flex:1;cursor:pointer}
+.row input{margin-top:.35rem;width:1.1rem;height:1.1rem}
+.row.ok{background:var(--ok-soft);border-color:#b7dfc2}
+.row.no{background:var(--no-soft);border-color:#f1c2bd}
+.key{background:#f4f3ef;border-radius:8px;padding:.6rem .9rem;margin:.6rem 0 1rem;font-size:.95rem}
+.key p{margin:.2rem 0}
+button{font:inherit;font-weight:600;border:0;border-radius:8px;padding:.55rem 1.1rem;cursor:pointer;background:var(--accent);color:#fff}
+button.secondary{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #f5b400;outline-offset:2px}
+.actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.8rem}
+.feedback{margin-top:.9rem;border-radius:8px;padding:.8rem 1rem;display:none}
+.feedback.show{display:block}
+.feedback.good{background:var(--ok-soft)}.feedback.part{background:#fff6dc}
+.feedback p{margin:.3rem 0}
+.text{background:#fff;border:1px solid var(--line);border-radius:8px;padding:1rem 1.2rem;margin:1rem 0}
+.text p{margin:.5rem 0}
+.text .num{font-weight:700;color:var(--accent)}
+details{background:#f4f3ef;border-radius:8px;padding:.6rem .9rem;margin:.8rem 0}
+summary{cursor:pointer;font-weight:600;color:var(--accent)}
+textarea{width:100%;font:inherit;font-size:1rem;min-height:5rem;padding:.6rem;border:1px solid #b9bcc4;border-radius:8px;resize:vertical}
+.embed{position:relative;aspect-ratio:16/9;margin:1rem 0 .3rem;border-radius:8px;overflow:hidden;background:#000}
+.embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.listen{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:.5rem .8rem;margin:1rem 0}
+.listen span{font-weight:600;font-size:.92rem;color:var(--accent);white-space:nowrap}
+.listen span small{font-weight:400;color:var(--muted)}
+.listen audio{flex:1;min-width:14rem;height:2.4rem}
+footer{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 3rem;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+.next{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem}
+.next a{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:.9rem 1.1rem;text-decoration:none;flex:1}
+.next a small{display:block;color:var(--muted)}
+
+.approaches{display:grid;gap:1rem;margin:1.5rem 0}
+.approaches a{display:block;background:#fff;border:1px solid var(--line);border-left:6px solid var(--c);border-radius:12px;padding:1.2rem 1.4rem;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
+.approaches a:hover{transform:translateY(-2px);box-shadow:0 6px 18px #0000000f}
+.approaches small{color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-size:.78rem}
+.approaches h3{margin:.2rem 0 .4rem;font-size:1.25rem;color:var(--c)}
+.approaches p{margin:0}
+.ap1{--c:#7b2fa8}.ap2{--c:#c0392b}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="bar">
+    <a class="home" href="index.html">Argumentation</a>
+    <nav class="toc" aria-label="Pages">
+      <ol>
+        <li><a href="#argument">What is an argument?</a></li>
+        <li><a href="#approaches">Two approaches</a></li>
+      </ol>
+    </nav>
+  </div>
+  <div class="progress" aria-hidden="true"><span id="prog"></span></div>
+</header>
+
+<main id="main">
+  <div class="hero">
+    <p class="eyebrow">Argumentation for academic writing</p>
+    <h1>Introduction: What is an argument?</h1>
+    <p>Students often confuse giving an opinion with making an argument. Start here to see what an argument is and what it is not. Then choose one of two approaches for analysing and building arguments: the CEA method or the Toulmin method.</p>
+  </div>
+
+  <!-- ============ 1 ============ -->
+  <section id="argument" aria-labelledby="h-argument">
+    <h2 id="h-argument">Argument, opinion and contradiction</h2>
+    <div class="listen"><span>Listen <small>45 sec</small></span><audio controls preload="none" src="media/cea-01-what-is-an-argument.mp3"></audio></div>
+    <p>The word <em>argument</em> has more than one meaning. For this lesson and throughout the course we will not use the word in the sense of having a heated discussion with someone else or being unpleasantly argumentative. We will use argument to mean:</p>
+    <blockquote><strong>a conclusion or claim supported by one or more reasons.</strong></blockquote>
+    <p>Perhaps the simplest explanation of what an argument is comes from Monty Python’s “Argument Clinic” sketch. A man pays for an argument and gets nothing but contradiction: whatever he says, the other person simply says the opposite. The joke works because contradiction is not argument. An argument is a connected series of statements intended to establish a claim or conclusion; contradiction is just saying “no, it isn’t” to anything the other person says.</p>
+    <div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/ohDB5gbtaEQ?start=38&amp;end=133&amp;rel=0" title="Monty Python’s Argument Clinic sketch (YouTube)" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    <p class="note">The clip plays from 0:38 to 2:13. If it doesn’t load, <a href="https://www.youtube.com/watch?v=ohDB5gbtaEQ&amp;t=38s" target="_blank" rel="noopener">watch it on YouTube</a>.</p>
+    <div class="listen"><span>Listen <small>30 sec</small></span><audio controls preload="none" src="media/cea-02-comedy-sketch.mp3"></audio></div>
+    <p>This may have been a comedy sketch, but it highlights a common misunderstanding: <strong>to offer an argument, you cannot simply make a claim or contradict what others claim.</strong></p>
+
+    <h3>So what is an argument?</h3>
+    <div class="listen"><span>Listen <small>25 sec</small></span><audio controls preload="none" src="media/cea-03-so-what-is-an-argument.mp3"></audio></div>
+    <p>An argument is a deliberate attempt to move beyond just making a claim. When making an argument, you need a series of related statements which represent an attempt to support that claim, to give others good reasons to believe that what you are asserting is true rather than false. This course offers two approaches for doing this: the Claim, Evidence and Analysis (CEA) method and the Toulmin method. You will find both <a href="#approaches">below</a>.</p>
+
+    <div class="check" data-check="match">
+      <p class="label">Concept check 1</p>
+      <div class="listen"><span>Listen <small>15 sec</small></span><audio controls preload="none" src="media/cea-04-concept-check.mp3"></audio></div>
+      <p class="q">Describe each numbered passage by choosing the matching description.</p>
+      <div class="key">
+        <p><strong>a.</strong> Only a claim, with no reasons given to back it up.</p>
+        <p><strong>b.</strong> An argument using bad reasons.</p>
+        <p><strong>c.</strong> An argument using good reasons (assuming that the arguer is being truthful).</p>
+        <p><strong>d.</strong> None of the above.</p>
+      </div>
+      <div class="row"><span class="txt">1. What time does the movie start?</span><select data-answer="d" aria-label="Passage 1"><option value="">Choose…</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option></select></div>
+      <div class="row"><span class="txt">2. This card can save you a lot of money.</span><select data-answer="a" aria-label="Passage 2"><option value="">Choose…</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option></select></div>
+      <div class="row"><span class="txt">3. Eat less meat because doing so will solve almost all the world’s problems.</span><select data-answer="b" aria-label="Passage 3"><option value="">Choose…</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option></select></div>
+      <div class="row"><span class="txt">4. Plato was born in Athens, Greece. My history teacher said so, and I looked it up on Wikipedia with my phone.</span><select data-answer="c" aria-label="Passage 4"><option value="">Choose…</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option></select></div>
+      <div class="actions"><button type="button" data-action="check">Check answers</button><button type="button" class="secondary" data-action="reset">Try again</button></div>
+      <div class="feedback" aria-live="polite"><p class="score"></p><p>1 d, 2 a, 3 b, 4 c. <em>What time does the movie start?</em> is a question, not a claim. A claim is an assertion that something is true, and it is usually made with a declarative sentence.</p></div>
+    </div>
+    <h3>Practice: argument or not?</h3>
+    <p>Read the texts below and decide whether each contains an argument. If it does, what is the argument?</p>
+    <p class="note">These two texts were written for this course.</p>
+
+    <div class="check" data-check="single">
+      <p class="label">Text A</p>
+      <div class="text"><p>Fewer students are reading for pleasure than a decade ago, and the effects are starting to show in first-year writing. Lecturers report that new students find long academic texts harder to follow, struggle to sustain a line of reasoning across an essay, and rely more heavily on summaries. Writing centres describe longer queues in the first weeks of term. If the trend continues, universities will need to build reading support into the first-year curriculum rather than leave it to chance.</p></div>
+      <div class="row"><input type="radio" name="e1a" id="e1a-1" data-correct><label for="e1a-1">It contains an argument.</label></div>
+      <div class="row"><input type="radio" name="e1a" id="e1a-2"><label for="e1a-2">It does not contain an argument.</label></div>
+      <div class="actions"><button type="button" data-action="check">Check answer</button><button type="button" class="secondary" data-action="reset">Try again</button></div>
+      <div class="feedback" aria-live="polite"><p class="score"></p><p>Yes, it is an argument. The claim is that falling reading for pleasure is weakening first-year students’ academic reading and writing, and that universities will need to respond. The lecturers’ reports and the writing-centre queues are offered as support.</p></div>
+    </div>
+
+    <div class="check" data-check="single">
+      <p class="label">Text B</p>
+      <div class="text"><p>The city’s new tram line opened on Monday. It runs from the central station to the university campus, with eleven stops along the route. Trams run every eight minutes during the day and every fifteen minutes after 9 p.m. Tickets can be bought from machines at each stop or through the city transport app.</p></div>
+      <div class="row"><input type="radio" name="e1b" id="e1b-1"><label for="e1b-1">It contains an argument.</label></div>
+      <div class="row"><input type="radio" name="e1b" id="e1b-2" data-correct><label for="e1b-2">It does not contain an argument.</label></div>
+      <div class="actions"><button type="button" data-action="check">Check answer</button><button type="button" class="secondary" data-action="reset">Try again</button></div>
+      <div class="feedback" aria-live="polite"><p class="score"></p><p>Not an argument. This is purely informative: nowhere does the writer ask you to believe something which could be debated.</p></div>
+    </div>
+
+  </section>
+
+  <section id="approaches" aria-labelledby="h-approaches">
+    <h2 id="h-approaches">Two approaches</h2>
+    <p>Both approaches help you to analyse other people’s arguments and to build your own. The CEA method is a simple structure for a paragraph-length argument. The Toulmin method breaks an argument into six elements, which helps with longer and more complex arguments, especially when an issue has no absolute truths or perfect solutions.</p>
+    <div class="approaches">
+      <a class="ap1" href="lesson1-cea.html"><small>Approach 1 · about 45 minutes · with audio</small><h3>The Claim, Evidence and Analysis (CEA) method</h3><p>Separate your own claim and analysis from the evidence you draw from others, then practise with three exercises.</p></a>
+      <a class="ap2" href="lesson2-toulmin.html"><small>Approach 2 · about 90 minutes · with video</small><h3>Building a convincing argument: the Toulmin method</h3><p>Six elements for analysing arguments in texts and essays, then constructing and writing your own.</p></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Designed and written by John Rodenhurst for first-year students in an English-medium university. First taught in 2020 using Adobe Captivate and Moodle; rebuilt in HTML5 in 2026.</p>
+</footer>
+
+<script>
+(function(){
+  // ---- concept checks ----
+  document.querySelectorAll('.check[data-check]').forEach(function(box){
+    var type = box.dataset.check;
+    var fb = box.querySelector('.feedback');
+    var score = fb && fb.querySelector('.score');
+    box.addEventListener('click', function(e){
+      var act = e.target.dataset && e.target.dataset.action;
+      if(!act) return;
+      if(act === 'reset'){
+        box.querySelectorAll('select').forEach(function(s){ s.value=''; });
+        box.querySelectorAll('input').forEach(function(i){ i.checked=false; });
+        box.querySelectorAll('.row').forEach(function(r){ r.classList.remove('ok','no'); });
+        fb.classList.remove('show','good','part');
+        return;
+      }
+      var right = 0, total = 0, answered = 0;
+      if(type === 'match'){
+        box.querySelectorAll('.row').forEach(function(r){
+          var s = r.querySelector('select'); if(!s) return;
+          total++; if(s.value) answered++;
+          var ok = s.value === s.dataset.answer;
+          if(ok) right++;
+          r.classList.toggle('ok', ok); r.classList.toggle('no', !ok);
+        });
+      } else {
+        var rows = box.querySelectorAll('.row');
+        rows.forEach(function(r){
+          var i = r.querySelector('input'); if(!i) return;
+          var should = i.hasAttribute('data-correct');
+          if(i.checked) answered++;
+          r.classList.remove('ok','no');
+          if(i.checked && should){ r.classList.add('ok'); }
+          if(i.checked && !should){ r.classList.add('no'); }
+          if(!i.checked && should && type==='multi'){ r.classList.add('no'); }
+        });
+        total = box.querySelectorAll('input[data-correct]').length;
+        right = box.querySelectorAll('input[data-correct]:checked').length;
+        var wrong = box.querySelectorAll('input:not([data-correct]):checked').length;
+        if(wrong) right = Math.max(0, right - wrong);
+      }
+      if(!answered){ score.textContent = 'Choose an answer first.'; fb.className='feedback show part'; return; }
+      score.innerHTML = right === total ? '<strong>Well done – all correct.</strong>' : '<strong>' + right + ' of ' + total + ' correct.</strong> Have another look, or read the explanation below.';
+      fb.className = 'feedback show ' + (right === total ? 'good' : 'part');
+    });
+  });
+
+  // ---- save notes in this browser ----
+  document.querySelectorAll('textarea[data-save]').forEach(function(t){
+    var k = 'arg-' + t.dataset.save;
+    try { var v = localStorage.getItem(k); if(v) t.value = v; } catch(e){}
+    t.addEventListener('input', function(){ try { localStorage.setItem(k, t.value); } catch(e){} });
+  });
+
+  // ---- nav highlighting and progress ----
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav.toc a'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  var prog = document.getElementById('prog');
+  function onScroll(){
+    var y = window.scrollY + 120, idx = 0;
+    secs.forEach(function(s,i){ if(s && s.offsetTop <= y) idx = i; });
+    links.forEach(function(a,i){ a.classList.toggle('active', i===idx); });
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    prog.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+})();
+</script>
+</body>
+</html>

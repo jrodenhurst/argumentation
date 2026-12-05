@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The CEA method · Argumentation</title>
+<style>
+:root{
+  --ink:#1d2330; --muted:#5a6272; --paper:#fbfaf7; --card:#ffffff; --line:#e3e1da;
+  --accent:#0b5f73; --accent-soft:#e4f1f3; --ok:#1d7a3a; --ok-soft:#e5f4e9; --no:#b3261e; --no-soft:#fbe9e7;
+  --claim:#7b2fa8; --evidence:#1f8a3a; --analysis:#c0392b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;font-size:1.0625rem}
+a{color:var(--accent)}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:#fff;padding:.5rem 1rem;z-index:10}
+header.top{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff}
+header.top .bar{max-width:62rem;margin:0 auto;display:flex;align-items:center;gap:1rem;padding:.6rem 1.25rem}
+header.top .bar a.home{color:#fff;text-decoration:none;font-weight:600;white-space:nowrap}
+nav.toc{overflow-x:auto;flex:1}
+nav.toc ol{list-style:none;margin:0;padding:0;display:flex;gap:.25rem}
+nav.toc a{display:block;color:#d6dbe4;text-decoration:none;font-size:.875rem;padding:.3rem .6rem;border-radius:999px;white-space:nowrap}
+nav.toc a:hover,nav.toc a.active{background:#ffffff22;color:#fff}
+.progress{height:3px;background:#ffffff22}.progress span{display:block;height:100%;width:0;background:#7fd1dc;transition:width .2s}
+main{max-width:46rem;margin:0 auto;padding:2rem 1.25rem 5rem}
+.hero{padding:1.5rem 0 1rem;border-bottom:1px solid var(--line);margin-bottom:2rem}
+.eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:.8rem;color:var(--muted);margin:0}
+h1{font-size:2.1rem;line-height:1.2;margin:.3rem 0 .8rem}
+h2{font-size:1.5rem;margin:3rem 0 .8rem;padding-top:.5rem;border-top:3px solid var(--ink);display:inline-block}
+h3{font-size:1.15rem;margin:1.8rem 0 .4rem}
+.outcomes{background:var(--accent-soft);border-radius:10px;padding:1rem 1.25rem}
+.outcomes ul{margin:.4rem 0 0;padding-left:1.2rem}
+blockquote{margin:1.2rem 0;padding:.8rem 1.2rem;border-left:4px solid var(--accent);background:#fff;border-radius:0 8px 8px 0}
+.note{font-size:.9rem;color:var(--muted)}
+.cea{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin:1.2rem 0}
+.cea div{background:#fff;border:1px solid var(--line);border-top:6px solid;border-radius:8px;padding:.9rem}
+.cea strong{display:block;font-size:1.1rem;margin-bottom:.3rem}
+.cea .c{border-top-color:var(--claim)}.cea .c strong{color:var(--claim)}
+.cea .e{border-top-color:var(--evidence)}.cea .e strong{color:var(--evidence)}
+.cea .a{border-top-color:var(--analysis)}.cea .a strong{color:var(--analysis)}
+.cea p{margin:.3rem 0;font-size:.95rem}
+@media (max-width:640px){.cea{grid-template-columns:1fr}h1{font-size:1.7rem}}
+.check{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.1rem 1.25rem;margin:1.5rem 0;box-shadow:0 1px 2px #0000000a}
+.check .label{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:700;margin:0 0 .3rem}
+.check .q{font-weight:600;margin:0 0 .8rem}
+.check ol.items{padding-left:1.4rem;margin:.4rem 0 1rem}
+.check ol.items li{margin:.5rem 0}
+.row{display:flex;gap:.75rem;align-items:flex-start;padding:.55rem .6rem;border-radius:8px;border:1px solid transparent}
+.row + .row{margin-top:.35rem}
+.row .txt{flex:1}
+.row select{font:inherit;font-size:.95rem;padding:.3rem .4rem;border:1px solid #b9bcc4;border-radius:6px;background:#fff;max-width:16rem}
+.row label{flex:1;cursor:pointer}
+.row input{margin-top:.35rem;width:1.1rem;height:1.1rem}
+.row.ok{background:var(--ok-soft);border-color:#b7dfc2}
+.row.no{background:var(--no-soft);border-color:#f1c2bd}
+.key{background:#f4f3ef;border-radius:8px;padding:.6rem .9rem;margin:.6rem 0 1rem;font-size:.95rem}
+.key p{margin:.2rem 0}
+button{font:inherit;font-weight:600;border:0;border-radius:8px;padding:.55rem 1.1rem;cursor:pointer;background:var(--accent);color:#fff}
+button.secondary{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #f5b400;outline-offset:2px}
+.actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.8rem}
+.feedback{margin-top:.9rem;border-radius:8px;padding:.8rem 1rem;display:none}
+.feedback.show{display:block}
+.feedback.good{background:var(--ok-soft)}.feedback.part{background:#fff6dc}
+.feedback p{margin:.3rem 0}
+.text{background:#fff;border:1px solid var(--line);border-radius:8px;padding:1rem 1.2rem;margin:1rem 0}
+.text p{margin:.5rem 0}
+.text .num{font-weight:700;color:var(--accent)}
+details{background:#f4f3ef;border-radius:8px;padding:.6rem .9rem;margin:.8rem 0}
+summary{cursor:pointer;font-weight:600;color:var(--accent)}
+textarea{width:100%;font:inherit;font-size:1rem;min-height:5rem;padding:.6rem;border:1px solid #b9bcc4;border-radius:8px;resize:vertical}
+.embed{position:relative;aspect-ratio:16/9;margin:1rem 0 .3rem;border-radius:8px;overflow:hidden;background:#000}
+.embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.listen{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:.5rem .8rem;margin:1rem 0}
+.listen span{font-weight:600;font-size:.92rem;color:var(--accent);white-space:nowrap}
+.listen span small{font-weight:400;color:var(--muted)}
+.listen audio{flex:1;min-width:14rem;height:2.4rem}
+footer{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 3rem;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+.next{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem}
+.next a{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:.9rem 1.1rem;text-decoration:none;flex:1}
+.next a small{display:block;color:var(--muted)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="bar">
+    <a class="home" href="index.html">Argumentation</a>
+    <nav class="toc" aria-label="Lesson sections">
+      <ol>
+        <li><a href="#cea">The CEA method</a></li>
+        <li><a href="#claims">Claims</a></li>
+        <li><a href="#evidence">Evidence</a></li>
+        <li><a href="#analysis">Analysis</a></li>
+        <li><a href="#conclusion">Conclusion</a></li>
+        <li><a href="#exercises">Exercises</a></li>
+      </ol>
+    </nav>
+  </div>
+  <div class="progress" aria-hidden="true"><span id="prog"></span></div>
+</header>
+
+<main id="main">
+  <div class="hero">
+    <p class="eyebrow">Approach 1 · about 45 minutes</p>
+    <h1>The Claim, Evidence and Analysis (CEA) method</h1>
+    <p class="note">New to arguments? Start with the <a href="index.html">Introduction: What is an argument?</a></p>
+    <div class="listen"><span>Listen <small>30 sec</small></span><audio controls preload="none" src="media/cea-00-cea-introduction.mp3"></audio></div>
+    <p>Today we will be looking at argumentation using the Claim, Evidence and Analysis (CEA) method. This is a useful method both when creating your own arguments and analysing others’ arguments when reading. Using this simple method to organise your ideas when writing will make sure that a reader understands your ideas clearly and finds your argument believable and intelligent. This is very important in academic writing.</p>
+    <div class="outcomes">
+      <strong>By the end of the lesson you will have:</strong>
+      <ul>
+        <li>looked at the CEA method for analysing and constructing arguments</li>
+        <li>used the CEA method to complete exercises evaluating arguments in paragraphs.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ============ 2 ============ -->
+  <section id="cea" aria-labelledby="h-cea">
+    <h2 id="h-cea">The CEA method</h2>
+    <div class="listen"><span>Listen <small>50 sec</small></span><audio controls preload="none" src="media/cea-05-cea-method.mp3"></audio></div>
+    <p>As stated earlier, CEA is a useful method both when creating your own arguments and analysing others’ arguments when reading or listening. Using this simple method to organise your ideas when writing will make sure that a reader understands your ideas clearly and finds your argument believable and intelligent. Using the CEA method requires that the author balance their own voice with the voices of others (other sources, authors, etc.) while still effectively supporting claims or arguments.</p>
+    <div class="cea" role="list">
+      <div class="c" role="listitem"><strong>Claim</strong><p>Argument, conclusion or opinion in YOUR words.</p><p>This should be clear and explained.</p></div>
+      <div class="e" role="listitem"><strong>Evidence</strong><p>Facts, quotes, data, statistics, charts, expert opinion, etc. that support your claim.</p></div>
+      <div class="a" role="listitem"><strong>Analysis</strong><p>YOUR explanation of how the evidence supports your claim.</p><p>Why the evidence makes your claim credible.</p><p>Establishes important points relating to the text as a whole, e.g. thesis, argument or next section.</p></div>
+    </div>
+
+    <div class="check" data-check="match">
+      <p class="label">Concept check 2</p>
+      <p class="q">Match each part of a CEA argument with a part of a paragraph.</p>
+      <div class="key">
+        <p><strong>a.</strong> The author’s explanation and reasoning on why they are correct</p>
+        <p><strong>b.</strong> An interesting quote about the general topic to get the reader’s attention</p>
+        <p><strong>c.</strong> An expert’s opinion on the topic from an academic text</p>
+        <p><strong>d.</strong> The author’s conclusion on a topic</p>
+      </div>
+      <div class="row"><span class="txt">1. Claim</span><select data-answer="d" aria-label="Claim"><option value="">Choose…</option><option>a</option><option>b</option><option>c</option><option>d</option></select></div>
+      <div class="row"><span class="txt">2. Evidence</span><select data-answer="c" aria-label="Evidence"><option value="">Choose…</option><option>a</option><option>b</option><option>c</option><option>d</option></select></div>
+      <div class="row"><span class="txt">3. Analysis</span><select data-answer="a" aria-label="Analysis"><option value="">Choose…</option><option>a</option><option>b</option><option>c</option><option>d</option></select></div>
+      <div class="row"><span class="txt">4. None of the above</span><select data-answer="b" aria-label="None of the above"><option value="">Choose…</option><option>a</option><option>b</option><option>c</option><option>d</option></select></div>
+      <div class="actions"><button type="button" data-action="check">Check answers</button><button type="button" class="secondary" data-action="reset">Try again</button></div>
+      <div class="feedback" aria-live="polite"><p class="score"></p><p>1 d, 2 c, 3 a, 4 b. <strong>b</strong> is not evidence because it does not support the author’s claim; it is only there to make the reader interested in the text and their experience more pleasurable.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ 3 ============ -->
+  <section id="claims" aria-labelledby="h-claims">
+    <h2 id="h-claims">Claims</h2>
+    <div class="listen"><span>Listen <small>1 min 25</small></span><audio controls preload="none" src="media/cea-06-claims.mp3"></audio></div>
+    <p>Claims are statements about what the writer or speaker believes is true and/or what should be done or believed by the reader. They need to be in the author’s own words, based on their understanding and ideas about a topic.</p>
+    <h3>Claims should be clear and explained</h3>
+    <p>It is vitally important that a claim is clear and explained to the reader or listener. This means that:</p>
+    <ol>
+      <li>any possibly unfamiliar words or concepts are explained</li>
+      <li>vague and ambiguous language is avoided</li>
+      <li>if required, the writer is specific and gives their interpretation of something, e.g. Batman the city in Turkey or the comic book character?</li>
+    </ol>
+    <h3>Qualify your claim</h3>
+    <p>You should hedge or qualify your claim to make sure it is believable, e.g. <em>Many students…</em> NOT <em>(All) students…</em>. Doing this means that the reader is more likely to see your claim as potentially believable and not dismiss the rest of your explanation and analysis.</p>
+    <h3>Arguments and opinions</h3>
+    <div class="listen"><span>Listen <small>1 min 15</small></span><audio controls preload="none" src="media/cea-07-argument-vs-opinion.mp3"></audio></div>
+    <p>Argument is often confused with opinion, which is understandable as arguments and opinions look and sound similar. Although arguments and opinions do sound the same at first, there are two important differences:</p>
+    <p><strong>Arguments have rules (opinions do not).</strong> Arguments must be reasonable: in order to form an argument, you need to think about whether the argument is credible and convincing. Is it logical, worth making and valid? Is there logical cohesion between all its parts? Opinions, on the other hand, do not need to follow these rules. People giving an opinion do not need to think carefully about it.</p>
+    <p><strong>Arguments require support (opinions do not).</strong> An argument must be supported, and the support of an argument has its own rules. The support must be credible; therefore, it should come from a trustworthy source, be relevant and reasonable, and there must be enough of it to convince the reader or listener. If you provide a claim and then do not support it, you have only given an opinion; you have not made an argument.</p>
+    <h3>Claims and arguments in your essays</h3>
+    <div class="listen"><span>Listen <small>50 sec</small></span><audio controls preload="none" src="media/cea-08-claims-in-essays.mp3"></audio></div>
+    <p>When constructing arguments, the location and length of the claim will vary according to the length of the writing. In longer texts your main claim will likely be your thesis statement. This will then be supported by other claims (sub-claims) and evidence that support your thesis. Claims can make excellent topic sentences, and using them as topic sentences can greatly improve the organisation and readability of your writing. It is a good idea to put your claims in the first few sentences of a paragraph, but writers do not need to: it depends on the style, complexity and effect the writer or speaker wants to have on the reader or listener.</p>
+
+    <div class="check" data-check="multi">
+      <p class="label">Concept check 3</p>
+      <p class="q">Select the 2 incorrect sentences.</p>
+      <div class="row"><input type="checkbox" id="c3-1"><label for="c3-1">1. Arguments need to be supported.</label></div>
+      <div class="row"><input type="checkbox" id="c3-2" data-correct><label for="c3-2">2. Claims must be used as topic sentences.</label></div>
+      <div class="row"><input type="checkbox" id="c3-3"><label for="c3-3">3. Claims should be explained if they are not immediately clear to readers.</label></div>
+      <div class="row"><input type="checkbox" id="c3-4"><label for="c3-4">4. Opinions and arguments have similarities.</label></div>
+      <div class="row"><input type="checkbox" id="c3-5" data-correct><label for="c3-5">5. Claims should not be in the author’s own words.</label></div>
+      <div class="actions"><button type="button" data-action="check">Check answers</button><button type="button" class="secondary" data-action="reset">Try again</button></div>
+      <div class="feedback" aria-live="polite"><p class="score"></p><p>Sentences 2 and 5 are incorrect. Pay attention to the modal verbs (<em>must</em>) and negatives (<em>not</em>).</p></div>
+    </div>
+  </section>
+
+  <!-- ============ 4 ============ -->
+  <section id="evidence" aria-labelledby="h-evidence">
+    <h2 id="h-evidence">Evidence</h2>
+    <div class="listen"><span>Listen <small>1 min 45</small></span><audio controls preload="none" src="media/cea-09-evidence.mp3"></audio></div>
+    <p>This is the information you believe effectively supports your claim. This is where you bring other people’s voices or ideas into your argument. Evidence is where you present the logic you used to arrive at your claim.</p>
+    <h3>Types of evidence</h3>
+    <p>The evidence you choose to include can take many forms depending on what you have found in your research. Typical kinds of evidence include:</p>
+    <ul>
+      <li>summarised or paraphrased passages from various credible sources (not only one)</li>
+      <li>quotes that clearly relate to and support the ideas informing a claim</li>
+      <li>factual data relating to the claim (not just the topic in general)</li>
+      <li>statistical information in the form of charts, statistics, etc.</li>
+      <li>key examples or details.</li>
+    </ul>
+    <p>If you have lots of evidence from your research, you need to decide which is most relevant and believable and use that. You can also separate the evidence into separate paragraphs if you need to.</p>
+    <p>It is important to remember to use evidence clearly related to your claim, not to rely on evidence that is merely related to the general topic.</p>
+    <p>Many students wrongly believe that just because a person is famous or credible in one field, they are credible in another. This is a mistake and makes your argument weaker, e.g. Elon Musk talking about space travel to Mars compared to talking about medicine.</p>
+
+    <div class="check" data-check="single">
+      <p class="label">Concept check 4</p>
+      <p class="q">Which of the examples below would be good evidence to support a claim?</p>
+      <div class="row"><input type="radio" name="c4" id="c4-1"><label for="c4-1">1. A picture of a leading scientist who provided an important quote that supports your claim.</label></div>
+      <div class="row"><input type="radio" name="c4" id="c4-2"><label for="c4-2">2. A relevant quote from a famous expert about something that is not related to their field of specialism.</label></div>
+      <div class="row"><input type="radio" name="c4" id="c4-3" data-correct><label for="c4-3">3. The findings from credible research into your topic that is linked to your claim.</label></div>
+      <div class="actions"><button type="button" data-action="check">Check answer</button><button type="button" class="secondary" data-action="reset">Try again</button></div>
+      <div class="feedback" aria-live="polite"><p class="score"></p><p>3 is correct. General pictures of people do not support an argument. Being an expert in one thing doesn’t mean you are an expert in others. Your evidence should be from experts in the area you are talking about.</p></div>
+    </div>
+
+    <div class="check">
+      <p class="label">Think about it</p>
+      <p class="q"><label for="cred">What makes research credible? Note down three things you would look for.</label></p>
+      <textarea id="cred" data-save="l1-cred"></textarea>
+      <details><summary>Compare with some suggestions</summary>
+        <ul>
+          <li>Who wrote it, and do they have expertise in this field?</li>
+          <li>Where was it published? Has it been reviewed by other experts?</li>
+          <li>Is it recent enough for the topic?</li>
+          <li>Does it explain how the data were collected?</li>
+          <li>Is it directly about your topic and claim, not just the general area?</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ 5 ============ -->
+  <section id="analysis" aria-labelledby="h-analysis">
+    <h2 id="h-analysis">Analysis</h2>
+    <div class="listen"><span>Listen <small>1 min 10</small></span><audio controls preload="none" src="media/cea-10-analysis.mp3"></audio></div>
+    <p>Analysis (also called reasoning) is where you clearly explain how your evidence supports your claim. You tell the reader or listener YOUR thinking behind the evidence that supports your claim. If necessary, it should explain your evidence, and then connect it to your claim. It is important that you use your own voice here and not the words of others. The length of the reasoning will vary according to the assignment.</p>
+    <p>Your analysis should answer the following questions:</p>
+    <ul>
+      <li>What comments, connections or observations can I make that make my evidence more convincing?</li>
+      <li>How does my evidence clearly support my claim?</li>
+      <li>What questions might my audience still have after reading or listening to my claim and evidence?</li>
+    </ul>
+
+    <div class="check" data-check="multi">
+      <p class="label">Concept check 5</p>
+      <p class="q">Choose the correct sentence or sentences.</p>
+      <div class="row"><input type="checkbox" id="c5-1" data-correct><label for="c5-1">1. My analysis should be in my own words.</label></div>
+      <div class="row"><input type="checkbox" id="c5-2"><label for="c5-2">2. Analysis is always the largest part of an argument.</label></div>
+      <div class="row"><input type="checkbox" id="c5-3"><label for="c5-3">3. I should use quotes in my analysis.</label></div>
+      <div class="actions"><button type="button" data-action="check">Check answers</button><button type="button" class="secondary" data-action="reset">Try again</button></div>
+      <div class="feedback" aria-live="polite"><p class="score"></p><p>Only 1 is correct. Analysis should be in your own words, so do not use quotes. These can be used as evidence. The size of your analysis and evidence sections will depend on your topic and the argument you are trying to make.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ conclusion ============ -->
+  <section id="conclusion" aria-labelledby="h-conclusion">
+    <h2 id="h-conclusion">Conclusion</h2>
+    <div class="listen"><span>Listen <small>40 sec</small></span><audio controls preload="none" src="media/cea-11-conclusion.mp3"></audio></div>
+    <div class="cea" role="list">
+      <div class="c" role="listitem"><strong>Claim</strong></div>
+      <div class="e" role="listitem"><strong>Evidence</strong></div>
+      <div class="a" role="listitem"><strong>Analysis</strong></div>
+    </div>
+    <p>CEA is a useful method both when creating your own arguments and analysing others’ arguments when reading or listening. Using the simple CEA method to organise your ideas when writing will make sure that a reader understands your ideas clearly and finds your argument believable and intelligent.</p>
+    <p>Now put the method into practice in the exercises below.</p>
+  </section>
+
+  <!-- ============ 6 ============ -->
+  <section id="exercises" aria-labelledby="h-exercises">
+    <h2 id="h-exercises">Exercises</h2>
+    <p class="note">The practice texts in these exercises were written for this lesson. Any studies, organisations and figures they mention are illustrative, not real.</p>
+
+    <h3>Exercise 1: the main claim</h3>
+    <div class="check" data-check="single">
+      <p class="q">Identify the author’s main claim.</p>
+      <div class="text"><p>“When a consumer product in some way has a negative impact on society, governments often move to place high taxes on those products to discourage use, for example high taxes on cigarettes and alcohol. Obesity should be viewed in the same light because its impact on society is equally as bad as cigarettes and alcohol (WHO, 2017). With the high availability of soft drinks and junk food at an affordable low price, consumers are all but discouraged from eating healthily. A tax on such products would discourage mass purchasing and positively impact our society by curbing obesity rates. This would have a positive impact on individuals’ overall wellbeing as well as our society as a whole.”</p></div>
+      <div class="row"><input type="radio" name="e2" id="e2-a"><label for="e2-a">a. Governments should place high taxes on cigarettes and alcohol.</label></div>
+      <div class="row"><input type="radio" name="e2" id="e2-b" data-correct><label for="e2-b">b. Higher taxes should be imposed on soft drinks and junk food.</label></div>
+      <div class="row"><input type="radio" name="e2" id="e2-c"><label for="e2-c">c. High taxes on a product discourage use.</label></div>
+      <div class="actions"><button type="button" data-action="check">Check answer</button><button type="button" class="secondary" data-action="reset">Try again</button></div>
+      <div class="feedback" aria-live="polite"><p class="score"></p><p>Answer b. It is the main claim because all the support and analysis is linked to this conclusion by the author. Not all sentences are linked to cigarettes and alcohol or to higher taxes in general.</p></div>
+    </div>
+
+    <h3>Exercise 2: evidence or analysis?</h3>
+    <p>The extracts below come from an opinion piece called <em>Why universities should not ban laptops in lectures</em>. Decide whether each extract is <strong>evidence</strong> or <strong>analysis</strong> supporting the author’s claim that laptops should not be banned.</p>
+    <div class="check" data-check="match">
+      <div class="row"><span class="txt"><span class="num">1.</span> The common assumption is that students learn more with a pen than a keyboard, but it is not so simple. The research discussed earlier suggests the problem is how laptops are used, not the laptops themselves, and a ban treats every student as the worst-case user.</span><select data-answer="analysis" aria-label="Extract 1"><option value="">Choose…</option><option value="evidence">Evidence</option><option value="analysis">Analysis</option></select></div>
+      <div class="row"><span class="txt"><span class="num">2.</span> A survey of 1,200 undergraduates by one university’s teaching unit found that most used their laptops mainly for note-taking during lectures. Students with dyslexia were twice as likely as others to say a laptop was essential for keeping up.</span><select data-answer="evidence" aria-label="Extract 2"><option value="">Choose…</option><option value="evidence">Evidence</option><option value="analysis">Analysis</option></select></div>
+      <div class="row"><span class="txt"><span class="num">3.</span> Therefore, one could argue that the effort spent policing laptops might be better spent teaching students how to take good notes, whatever tool they use.</span><select data-answer="analysis" aria-label="Extract 3"><option value="">Choose…</option><option value="evidence">Evidence</option><option value="analysis">Analysis</option></select></div>
+      <div class="row"><span class="txt"><span class="num">4.</span> <strong>Laptops make lectures more accessible.</strong> According to the university’s disability support service, requests for permission to use a laptop in class rose from 40 in 2019 to over 300 in 2024. A spokesperson for the national students’ union added that each request means extra paperwork for both the student and the lecturer.</span><select data-answer="evidence" aria-label="Extract 4"><option value="">Choose…</option><option value="evidence">Evidence</option><option value="analysis">Analysis</option></select></div>
+      <div class="actions"><button type="button" data-action="check">Check answers</button><button type="button" class="secondary" data-action="reset">Try again</button></div>
+      <div class="feedback" aria-live="polite"><p class="score"></p>
+        <p><strong>1. Analysis.</strong> This is the author’s own voice, and it refers to previously mentioned evidence.</p>
+        <p><strong>2. Evidence.</strong> This reports findings from a survey, so it uses another source as evidence.</p>
+        <p><strong>3. Analysis.</strong> The author is giving a personal response to evidence that is linked to their argument.</p>
+        <p><strong>4. Evidence.</strong> This uses two different sources to give evidence for the sub-claim: laptops make lectures more accessible.</p>
+      </div>
+    </div>
+
+    <h3>Exercise 3: find the analysis</h3>
+    <p>Which sentence in each extract contains analysis?</p>
+    <div class="check" data-check="single">
+      <p class="label">Extract A</p>
+      <div class="text"><p><span class="num">(1)</span> Handwritten notes are not always better. <span class="num">(2)</span> A study at a teacher-education college compared students who typed their lecture notes with students who wrote them by hand. <span class="num">(3)</span> Students who typed recorded more of the lecture word for word. <span class="num">(4)</span> However, when the typists were told to summarise in their own words, their test scores matched those of the handwriters. <span class="num">(5)</span> It seems, then, that what students do with their notes matters more than the tool they use to take them.</p></div>
+      <div class="row"><input type="radio" name="e4a" id="e4a-1"><label for="e4a-1">Sentence 1</label></div>
+      <div class="row"><input type="radio" name="e4a" id="e4a-3"><label for="e4a-3">Sentence 3</label></div>
+      <div class="row"><input type="radio" name="e4a" id="e4a-4"><label for="e4a-4">Sentence 4</label></div>
+      <div class="row"><input type="radio" name="e4a" id="e4a-5" data-correct><label for="e4a-5">Sentence 5</label></div>
+      <div class="actions"><button type="button" data-action="check">Check answer</button><button type="button" class="secondary" data-action="reset">Try again</button></div>
+      <div class="feedback" aria-live="polite"><p class="score"></p><p>Sentence 5. Sentence 1 is a claim, sentences 2–4 are support, and sentence 5 says what the author thinks the evidence means.</p></div>
+    </div>
+
+    <div class="check" data-check="single">
+      <p class="label">Extract B</p>
+      <div class="text"><p><span class="num">(1)</span> Taken together, these two studies suggest that distraction is a problem of lecture design rather than of laptops. <span class="num">(2)</span> According to one classroom observation study, students’ attention dropped mainly in lectures with no breaks or activities.</p></div>
+      <div class="row"><input type="radio" name="e4b" id="e4b-1" data-correct><label for="e4b-1">Sentence 1</label></div>
+      <div class="row"><input type="radio" name="e4b" id="e4b-2"><label for="e4b-2">Sentence 2</label></div>
+      <div class="actions"><button type="button" data-action="check">Check answer</button><button type="button" class="secondary" data-action="reset">Try again</button></div>
+      <div class="feedback" aria-live="polite"><p class="score"></p><p>Sentence 1. It is in the author’s own words and compares two studies. The author decided to compare them and synthesised their own idea relating to their claim in doing so. Sentence 2 reports the findings of one of the studies, so it is evidence for the analysis and the claim.</p></div>
+    </div>
+
+    <div class="next">
+      <a href="index.html"><small>Back to</small>Introduction: What is an argument?</a>
+      <a href="lesson2-toulmin.html"><small>Another approach</small>The Toulmin method →</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>The CEA method. Designed and written by John Rodenhurst. Originally built in Adobe Captivate (2020); rebuilt in HTML5 (2026).</p>
+</footer>
+
+<script>
+(function(){
+  // ---- concept checks ----
+  document.querySelectorAll('.check[data-check]').forEach(function(box){
+    var type = box.dataset.check;
+    var fb = box.querySelector('.feedback');
+    var score = fb && fb.querySelector('.score');
+    box.addEventListener('click', function(e){
+      var act = e.target.dataset && e.target.dataset.action;
+      if(!act) return;
+      if(act === 'reset'){
+        box.querySelectorAll('select').forEach(function(s){ s.value=''; });
+        box.querySelectorAll('input').forEach(function(i){ i.checked=false; });
+        box.querySelectorAll('.row').forEach(function(r){ r.classList.remove('ok','no'); });
+        fb.classList.remove('show','good','part');
+        return;
+      }
+      var right = 0, total = 0, answered = 0;
+      if(type === 'match'){
+        box.querySelectorAll('.row').forEach(function(r){
+          var s = r.querySelector('select'); if(!s) return;
+          total++; if(s.value) answered++;
+          var ok = s.value === s.dataset.answer;
+          if(ok) right++;
+          r.classList.toggle('ok', ok); r.classList.toggle('no', !ok);
+        });
+      } else {
+        var rows = box.querySelectorAll('.row');
+        rows.forEach(function(r){
+          var i = r.querySelector('input'); if(!i) return;
+          var should = i.hasAttribute('data-correct');
+          if(i.checked) answered++;
+          r.classList.remove('ok','no');
+          if(i.checked && should){ r.classList.add('ok'); }
+          if(i.checked && !should){ r.classList.add('no'); }
+          if(!i.checked && should && type==='multi'){ r.classList.add('no'); }
+        });
+        total = box.querySelectorAll('input[data-correct]').length;
+        right = box.querySelectorAll('input[data-correct]:checked').length;
+        var wrong = box.querySelectorAll('input:not([data-correct]):checked').length;
+        if(wrong) right = Math.max(0, right - wrong);
+      }
+      if(!answered){ score.textContent = 'Choose an answer first.'; fb.className='feedback show part'; return; }
+      score.innerHTML = right === total ? '<strong>Well done – all correct.</strong>' : '<strong>' + right + ' of ' + total + ' correct.</strong> Have another look, or read the explanation below.';
+      fb.className = 'feedback show ' + (right === total ? 'good' : 'part');
+    });
+  });
+
+  // ---- save notes in this browser ----
+  document.querySelectorAll('textarea[data-save]').forEach(function(t){
+    var k = 'arg-' + t.dataset.save;
+    try { var v = localStorage.getItem(k); if(v) t.value = v; } catch(e){}
+    t.addEventListener('input', function(){ try { localStorage.setItem(k, t.value); } catch(e){} });
+  });
+
+  // ---- nav highlighting and progress ----
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav.toc a'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  var prog = document.getElementById('prog');
+  function onScroll(){
+    var y = window.scrollY + 120, idx = 0;
+    secs.forEach(function(s,i){ if(s && s.offsetTop <= y) idx = i; });
+    links.forEach(function(a,i){ a.classList.toggle('active', i===idx); });
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    prog.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+})();
+</script>
+</body>
+</html>
